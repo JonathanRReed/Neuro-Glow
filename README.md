@@ -1,28 +1,17 @@
 # NeuroGlow
 
-NeuroGlow is made for fun, as a lightweight, interactive desktop visualization tool for neural activity, built with Python, moderngl. Its not meant to be serious or scientific just a fun toy & project.
+A Python and ModernGL toy that draws glowing neurons, synapses, and animated signals. It is for visual experimentation, not scientific or medical use.
 
-## Features
+Sliders change the serotonin, dopamine, and GABA visualizations. The SSRI toggle changes the serotonin effect; it is not a validated model of medication or brain activity.
 
-- Neon/OLED-inspired visualization of neurons and synapses
-- Real-time action potential animation
-- Interactive neurotransmitter controls (Serotonin, Dopamine, GABA)
-- SSRI mode for serotonin modulation
+## Run
 
-## Quick Start
+Requires Python 3.8+ and an OpenGL-compatible GPU.
 
-1. Install dependencies: `pip install -r requirements.txt`
-2. Run: `python main.py`
-
-## Requirements
-
-- Python 3.8+
-- OpenGL-compatible GPU
-
-## Controls
-
-- Use sliders to modulate neurotransmitter levels
-- Toggle SSRI mode for serotonin effects
+```bash
+pip install -r requirements.txt
+python main.py
+```
 
 ## License
 
