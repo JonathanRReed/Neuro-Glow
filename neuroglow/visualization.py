@@ -4,23 +4,20 @@ from neuroglow.simulation import Simulation, NeuronState
 
 CANVAS_TAG = "neuro_canvas"
 
-# Neon palette for neurons/synapses
 NEON_COLORS = [
-    (162, 73, 157, 255),   # Neon Purple/Magenta
-    (62, 106, 187, 255),   # Neon Blue
-    (99, 181, 192, 255),   # Neon Cyan/Teal
-    (218, 153, 93, 255),   # Neon Orange/Gold
+    (162, 73, 157, 255),
+    (62, 106, 187, 255),
+    (99, 181, 192, 255),
+    (218, 153, 93, 255),
 ]
 
-# Color mapping for neuron types
 TYPE_COLORS = {
-    "excitatory": NEON_COLORS[0],  # Purple
-    "inhibitory": NEON_COLORS[2],  # Cyan
+    "excitatory": NEON_COLORS[0],
+    "inhibitory": NEON_COLORS[2],
 }
 
 sim = None
 
-# --- Enhanced Neon/Glow Visualization ---
 def draw_network_sim():
     dpg.delete_item(CANVAS_TAG, children_only=True)
     neuron_visuals, ap_visuals = sim.get_visuals()
@@ -32,15 +29,12 @@ def draw_network_sim():
     hovered_node = None
     hover_radius = 26  # pixels
 
-    # --- Get current canvas size for responsive layout ---
     canvas_size = dpg.get_item_rect_size(CANVAS_TAG)
     width, height = canvas_size
 
     # (Optional: Use width/height for dynamic layout)
 
-    # --- Draw Synapses (Neon Glass, All Synapses, Plasticity) ---
     def clamp_point_to_arc(center, edge, ctrl, radius, margin=8):
-        # Clamp the control point to a max distance from center
         dx, dy = ctrl[0]-center[0], ctrl[1]-center[1]
         dist = math.hypot(dx, dy)
         max_dist = radius + margin
@@ -91,7 +85,6 @@ def draw_network_sim():
             if not curve_intersects_node(src_edge, ctrl1, ctrl2, tgt_edge, [src_idx, tgt_idx]):
                 break
             bow += (max_bow - bow) // 2
-        # --- Neon glass synapse effect with plasticity cues ---
         strength = 0.0
         delta = 0.0
         if hasattr(sim, 'get_synaptic_strength'):
@@ -131,8 +124,6 @@ def draw_network_sim():
         dpg.draw_line((hx0, hy0), (hx1, hy1), color=(255,255,255,60), thickness=1, parent=CANVAS_TAG)
         if pulse_color:
             dpg.draw_bezier_cubic(p1=src_edge, p2=ctrl1, p3=ctrl2, p4=tgt_edge, color=pulse_color, thickness=neon_thick+2, parent=CANVAS_TAG)
-        # AP pulse (if any)
-        # Find if there is a current AP on this synapse
         ap_found = None
         for ap in getattr(sim, 'aps', []):
             if ap.synapse.source.id == src_idx and ap.synapse.target.id == tgt_idx:
@@ -149,13 +140,11 @@ def draw_network_sim():
             px, py = bezier_interp(progress, src_edge, ctrl1, ctrl2, tgt_edge)
             dpg.draw_circle(center=(px, py), radius=7+3*intensity, color=color_main, fill=(color_main[0], color_main[1], color_main[2], int(100*intensity)), thickness=2, parent=CANVAS_TAG)
 
-    # --- Draw Neurons (Nodes) with Neon Glow, Gradient, Pulse, and Hover ---
     for idx, (x, y, state, ntype) in enumerate(neuron_visuals):
-        # Node size: pulse for firing, base for resting/refractory
         base_radius = 18
         pulse = 0
         if state == NeuronState.FIRING:
-            pulse = 8 * abs(math.sin(sim.time*5 + idx))  # Animate pulse
+            pulse = 8 * abs(math.sin(sim.time*5 + idx))
         elif state == NeuronState.REFRACTORY:
             pulse = 0
         radius = base_radius + pulse
@@ -166,33 +155,26 @@ def draw_network_sim():
             hovered_node = (idx, x, y, state, ntype)
         # Glow color by state
         if state == NeuronState.FIRING:
-            glow_color = (255, 40, 200, 160 if is_hovered else 140)  # Magenta glow
+            glow_color = (255, 40, 200, 160 if is_hovered else 140)
             outline = (255, 255, 255, 255 if is_hovered else 220)
         elif state == NeuronState.REFRACTORY:
-            glow_color = (120, 120, 120, 90 if is_hovered else 60)  # Dim gray
+            glow_color = (120, 120, 120, 90 if is_hovered else 60)
             outline = (180, 180, 180, 180 if is_hovered else 120)
         else:
-            glow_color = (40, 255, 255, 140 if is_hovered else 100)  # Cyan glow
-            # Outline color by neuron type
+            glow_color = (40, 255, 255, 140 if is_hovered else 100)
             outline = TYPE_COLORS.get(ntype, NEON_COLORS[idx % len(NEON_COLORS)])
-        # Outer glow
         dpg.draw_circle(center=(x, y), radius=int(radius)+14, color=glow_color, fill=(glow_color[0], glow_color[1], glow_color[2], 28), thickness=8, parent=CANVAS_TAG)
-        # Main node with gradient (simulate by layered circles)
         for r in range(int(radius), int(radius)-6, -2):
             alpha = int(110 if is_hovered else 80 + 40*(r-radius+6)/6)
             dpg.draw_circle(center=(x, y), radius=r, color=outline, fill=(outline[0], outline[1], outline[2], alpha), thickness=3, parent=CANVAS_TAG)
-        # Inner core (brighter if firing)
         fill = (255, 255, 255, 220 if is_hovered else 180) if state == NeuronState.FIRING else (outline[0], outline[1], outline[2], 140 if is_hovered else 120)
         dpg.draw_circle(center=(x, y), radius=int(radius)-7, color=outline, fill=fill, thickness=2, parent=CANVAS_TAG)
-        # If hovered, draw a slightly larger outline
         if is_hovered:
             dpg.draw_circle(center=(x, y), radius=int(radius)+18, color=(255,255,255,90), thickness=4, parent=CANVAS_TAG)
 
-    # --- Legend (OLED neon, anchored bottom-right, no overlap) ---
     legend_pad_x, legend_pad_y = 32, 32
     legend_width, legend_height = 220, 240
     legend_x, legend_y = width - legend_width - legend_pad_x, height - legend_height - legend_pad_y
-    # Background rectangle for readability
     dpg.draw_rectangle((legend_x, legend_y), (legend_x+legend_width, legend_y+legend_height), color=(40,40,80,80), fill=(20,20,40,180), rounding=15, parent=CANVAS_TAG)
     dpg.draw_text((legend_x+18, legend_y+18), "Legend:", color=(220,220,255,220), size=18, parent=CANVAS_TAG)
     # Increased vertical spacing for each item
@@ -202,23 +184,18 @@ def draw_network_sim():
     dpg.draw_text((legend_x+78, legend_y+70), "Resting", color=(40,255,255,180), size=15, parent=CANVAS_TAG)
     dpg.draw_circle(center=(legend_x+56, legend_y+108), radius=11, color=(180,180,180,140), fill=(180,180,180,70), thickness=3, parent=CANVAS_TAG)
     dpg.draw_text((legend_x+78, legend_y+100), "Refractory", color=(180,180,180,170), size=15, parent=CANVAS_TAG)
-    # Active AP line and label (well below last item)
     dpg.draw_line((legend_x+36, legend_y+138), (legend_x+106, legend_y+138), color=(255,40,200,170), thickness=5, parent=CANVAS_TAG)
     dpg.draw_text((legend_x+116, legend_y+130), "Active AP", color=(255,40,200,170), size=15, parent=CANVAS_TAG)
-    # Neuron types legend
     dpg.draw_circle(center=(legend_x+56, legend_y+168), radius=11, color=TYPE_COLORS["excitatory"], fill=(TYPE_COLORS["excitatory"][0], TYPE_COLORS["excitatory"][1], TYPE_COLORS["excitatory"][2], 110), thickness=3, parent=CANVAS_TAG)
     dpg.draw_text((legend_x+78, legend_y+160), "Excitatory", color=TYPE_COLORS["excitatory"], size=15, parent=CANVAS_TAG)
     dpg.draw_circle(center=(legend_x+56, legend_y+198), radius=11, color=TYPE_COLORS["inhibitory"], fill=(TYPE_COLORS["inhibitory"][0], TYPE_COLORS["inhibitory"][1], TYPE_COLORS["inhibitory"][2], 110), thickness=3, parent=CANVAS_TAG)
     dpg.draw_text((legend_x+78, legend_y+190), "Inhibitory", color=TYPE_COLORS["inhibitory"], size=15, parent=CANVAS_TAG)
 
-    # --- Overlay: FPS and neuron count ---
     fps_text = f"FPS: {dpg.get_frame_rate():.1f} | Neurons: {len(sim.neurons)}"
     dpg.draw_text((10, 10), fps_text, color=(200,200,255,200), size=14, parent=CANVAS_TAG)
 
-    # --- Tooltip on hover with stats ---
     if hovered_node:
         idx, x, y, state, ntype = hovered_node
-        # gather neuron stats
         neuron = sim.neurons[idx]
         out_count = len(neuron.out_synapses)
         strengths = []
@@ -260,11 +237,11 @@ def main(canvas_width=800, canvas_height=700):
     dpg.create_context()
     dpg.create_viewport(title="NeuroGlow", width=1024, height=768)
     setup_canvas(canvas_width, canvas_height)
-    update_network(10, {"neuro_param1": 1.0, "neuro_param2": 2.0})  # Initial network size and neuro params
+    update_network(10, {"neuro_param1": 1.0, "neuro_param2": 2.0})
     dpg.setup_dearpygui()
     dpg.show_viewport()
     while dpg.is_dearpygui_running():
-        tick_and_draw({"neuro_param1": 1.0, "neuro_param2": 2.0})  # Neuro params for each frame
+        tick_and_draw({"neuro_param1": 1.0, "neuro_param2": 2.0})
         dpg.render_dearpygui_frame()
     dpg.destroy_context()
 

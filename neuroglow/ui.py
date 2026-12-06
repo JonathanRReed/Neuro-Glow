@@ -4,7 +4,6 @@
 import dearpygui.dearpygui as dpg
 from neuroglow import config
 
-# Default neurotransmitter values
 defaults = {
     "Serotonin": 0.5,
     "Dopamine": 0.5,
@@ -16,7 +15,6 @@ defaults = {
     "UI Scale": 1.0,
 }
 
-# Neon color palette
 neon_colors = {
     "purple": (162, 73, 157, 255),   # #A2499D
     "blue": (62, 106, 187, 255),     # #3E6ABB
@@ -26,11 +24,9 @@ neon_colors = {
 
 
 def add_neuroglow_controls(network_size_callback=None, ui_scale_callback=None, as_child=False):
-    # Neon/frosted glass sidebar theme
     with dpg.theme() as frosted_theme:
         with dpg.theme_component(dpg.mvAll):
-            # Simulate frosted glass: semi-transparent, dark, neon border
-            dpg.add_theme_color(dpg.mvThemeCol_ChildBg, (20, 20, 30, 180), category=dpg.mvThemeCat_Core)  # Frosted glass bg
+            dpg.add_theme_color(dpg.mvThemeCol_ChildBg, (20, 20, 30, 180), category=dpg.mvThemeCat_Core)
             dpg.add_theme_color(dpg.mvThemeCol_Border, neon_colors["cyan"], category=dpg.mvThemeCat_Core)
             dpg.add_theme_style(dpg.mvStyleVar_ChildRounding, 18, category=dpg.mvThemeCat_Core)
             dpg.add_theme_style(dpg.mvStyleVar_FrameRounding, 12, category=dpg.mvThemeCat_Core)
@@ -57,7 +53,6 @@ def add_neuroglow_controls(network_size_callback=None, ui_scale_callback=None, a
                     if dpg.does_item_exist(tag):
                         dpg.set_value(tag, value)
                 if network_size_callback:
-                    # Trigger network update with current size
                     current_size = dpg.get_value("Network Size")
                     network_size_callback("Network Size", current_size, None)
             dpg.add_spacer(height=12)
