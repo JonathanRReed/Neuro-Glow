@@ -26,7 +26,7 @@ neon_colors = {
 def add_neuroglow_controls(network_size_callback=None, ui_scale_callback=None, as_child=False):
     with dpg.theme() as frosted_theme:
         with dpg.theme_component(dpg.mvAll):
-            dpg.add_theme_color(dpg.mvThemeCol_ChildBg, (20, 20, 30, 180), category=dpg.mvThemeCat_Core)
+            dpg.add_theme_color(dpg.mvThemeCol_ChildBg, (20, 20, 30, 180), category=dpg.mvThemeCat_Core)  # Frosted glass bg
             dpg.add_theme_color(dpg.mvThemeCol_Border, neon_colors["cyan"], category=dpg.mvThemeCat_Core)
             dpg.add_theme_style(dpg.mvStyleVar_ChildRounding, 18, category=dpg.mvThemeCat_Core)
             dpg.add_theme_style(dpg.mvStyleVar_FrameRounding, 12, category=dpg.mvThemeCat_Core)

@@ -5,15 +5,15 @@ from neuroglow.simulation import Simulation, NeuronState
 CANVAS_TAG = "neuro_canvas"
 
 NEON_COLORS = [
-    (162, 73, 157, 255),
-    (62, 106, 187, 255),
-    (99, 181, 192, 255),
-    (218, 153, 93, 255),
+    (162, 73, 157, 255),   # Neon Purple/Magenta
+    (62, 106, 187, 255),   # Neon Blue
+    (99, 181, 192, 255),   # Neon Cyan/Teal
+    (218, 153, 93, 255),   # Neon Orange/Gold
 ]
 
 TYPE_COLORS = {
-    "excitatory": NEON_COLORS[0],
-    "inhibitory": NEON_COLORS[2],
+    "excitatory": NEON_COLORS[0],  # Purple
+    "inhibitory": NEON_COLORS[2],  # Cyan
 }
 
 sim = None
@@ -144,7 +144,7 @@ def draw_network_sim():
         base_radius = 18
         pulse = 0
         if state == NeuronState.FIRING:
-            pulse = 8 * abs(math.sin(sim.time*5 + idx))
+            pulse = 8 * abs(math.sin(sim.time*5 + idx))  # Animate pulse
         elif state == NeuronState.REFRACTORY:
             pulse = 0
         radius = base_radius + pulse
@@ -155,13 +155,13 @@ def draw_network_sim():
             hovered_node = (idx, x, y, state, ntype)
         # Glow color by state
         if state == NeuronState.FIRING:
-            glow_color = (255, 40, 200, 160 if is_hovered else 140)
+            glow_color = (255, 40, 200, 160 if is_hovered else 140)  # Magenta glow
             outline = (255, 255, 255, 255 if is_hovered else 220)
         elif state == NeuronState.REFRACTORY:
-            glow_color = (120, 120, 120, 90 if is_hovered else 60)
+            glow_color = (120, 120, 120, 90 if is_hovered else 60)  # Dim gray
             outline = (180, 180, 180, 180 if is_hovered else 120)
         else:
-            glow_color = (40, 255, 255, 140 if is_hovered else 100)
+            glow_color = (40, 255, 255, 140 if is_hovered else 100)  # Cyan glow
             outline = TYPE_COLORS.get(ntype, NEON_COLORS[idx % len(NEON_COLORS)])
         dpg.draw_circle(center=(x, y), radius=int(radius)+14, color=glow_color, fill=(glow_color[0], glow_color[1], glow_color[2], 28), thickness=8, parent=CANVAS_TAG)
         for r in range(int(radius), int(radius)-6, -2):
@@ -237,11 +237,11 @@ def main(canvas_width=800, canvas_height=700):
     dpg.create_context()
     dpg.create_viewport(title="NeuroGlow", width=1024, height=768)
     setup_canvas(canvas_width, canvas_height)
-    update_network(10, {"neuro_param1": 1.0, "neuro_param2": 2.0})
+    update_network(10, {"neuro_param1": 1.0, "neuro_param2": 2.0})  # Initial network size and neuro params
     dpg.setup_dearpygui()
     dpg.show_viewport()
     while dpg.is_dearpygui_running():
-        tick_and_draw({"neuro_param1": 1.0, "neuro_param2": 2.0})
+        tick_and_draw({"neuro_param1": 1.0, "neuro_param2": 2.0})  # Neuro params for each frame
         dpg.render_dearpygui_frame()
     dpg.destroy_context()
 
