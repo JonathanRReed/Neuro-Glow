@@ -1,6 +1,3 @@
-# Configuration constants for NeuroGlow
-
-# Probability that a newly created neuron is excitatory
 NEURON_EXCITATORY_PROB = 0.8
 
 # Preset slider configurations (neurotransmitter levels)

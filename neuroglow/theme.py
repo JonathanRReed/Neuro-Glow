@@ -25,9 +25,7 @@ def load_fonts():
     """
     Load and bind custom fonts for the application.
     """
-    # Attempt to load custom fonts
     try:
-        # Create font registry and assign fonts to it
         with dpg.font_registry() as fr_id:
             for tag, path in FONT_FILES.items():
                 if os.path.exists(path):
@@ -50,7 +48,6 @@ def create_theme():
     """
     with dpg.theme() as custom_theme:
         with dpg.theme_component(dpg.mvAll):
-            # OLED-inspired backgrounds & colors
             dpg.add_theme_color(dpg.mvThemeCol_WindowBg, WINDOW_BG, category=dpg.mvThemeCat_Core)
             dpg.add_theme_color(dpg.mvThemeCol_ChildBg, WINDOW_BG, category=dpg.mvThemeCat_Core)
             dpg.add_theme_color(dpg.mvThemeCol_FrameBg, (20, 20, 20, 180), category=dpg.mvThemeCat_Core)
@@ -58,11 +55,9 @@ def create_theme():
             dpg.add_theme_color(dpg.mvThemeCol_TitleBg, WINDOW_BG, category=dpg.mvThemeCat_Core)
             dpg.add_theme_color(dpg.mvThemeCol_TitleBgActive, NEON_PURPLE, category=dpg.mvThemeCat_Core)
             dpg.add_theme_color(dpg.mvThemeCol_Text, (230, 230, 230, 255), category=dpg.mvThemeCat_Core)
-            # Border rounding & padding for sleek look
             dpg.add_theme_style(dpg.mvStyleVar_WindowRounding, 8, category=dpg.mvThemeCat_Core)
             dpg.add_theme_style(dpg.mvStyleVar_FrameRounding, 6, category=dpg.mvThemeCat_Core)
             dpg.add_theme_style(dpg.mvStyleVar_WindowPadding, SPACING_MEDIUM, SPACING_MEDIUM, category=dpg.mvThemeCat_Core)
-            # Slider styles
             dpg.add_theme_color(dpg.mvThemeCol_SliderGrab, NEON_CYAN, category=dpg.mvThemeCat_Core)
             try:
                 dpg.add_theme_color(dpg.mvThemeCol_SliderGrabActive, NEON_BLUE, category=dpg.mvThemeCat_Core)
@@ -72,10 +67,8 @@ def create_theme():
                 dpg.add_theme_color(dpg.mvThemeCol_SliderGrabHovered, NEON_PURPLE, category=dpg.mvThemeCat_Core)
             except AttributeError:
                 pass
-            # Button styles
             dpg.add_theme_color(dpg.mvThemeCol_Button, NEON_PURPLE, category=dpg.mvThemeCat_Core)
             dpg.add_theme_color(dpg.mvThemeCol_ButtonHovered, NEON_ORANGE, category=dpg.mvThemeCat_Core)
             dpg.add_theme_color(dpg.mvThemeCol_ButtonActive, NEON_CYAN, category=dpg.mvThemeCat_Core)
-            # Tooltip background
             dpg.add_theme_color(dpg.mvThemeCol_PopupBg, (20, 20, 20, 230), category=dpg.mvThemeCat_Core)
     return custom_theme
